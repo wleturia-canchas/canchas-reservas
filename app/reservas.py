@@ -1,9 +1,11 @@
 """Reglas de negocio de las reservas. Los datos viven en memoria."""
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, time, timedelta, timezone
 
 CANCHAS = (1, 2, 3, 4)
+ANTICIPACION_MINIMA = timedelta(hours=2)
+HORA_PERU = timezone(timedelta(hours=-5))
 
 
 @dataclass
@@ -17,6 +19,14 @@ class Reserva:
 
 
 class CanchaOcupada(Exception):
+    pass
+
+
+class ReservaNoEncontrada(Exception):
+    pass
+
+
+class CancelacionRechazada(Exception):
     pass
 
 
@@ -41,4 +51,21 @@ def reservar(cancha: int, fecha: date, hora: int, cliente: str) -> Reserva:
         id=len(reservas) + 1, cancha=cancha, fecha=fecha, hora=hora, cliente=cliente
     )
     reservas.append(reserva)
+    return reserva
+
+
+def ahora() -> datetime:
+    return datetime.now(HORA_PERU).replace(tzinfo=None)
+
+
+def cancelar(reserva_id: int) -> Reserva:
+    reserva = next((r for r in reservas if r.id == reserva_id), None)
+    if reserva is None:
+        raise ReservaNoEncontrada("La reserva no existe")
+    if reserva.estado != "activa":
+        raise CancelacionRechazada("La reserva ya está cancelada")
+    inicio = datetime.combine(reserva.fecha, time(reserva.hora))
+    if inicio - ahora() < ANTICIPACION_MINIMA:
+        raise CancelacionRechazada("Solo se puede cancelar hasta 2 horas antes")
+    reserva.estado = "cancelada"
     return reserva

@@ -18,6 +18,7 @@ Las reservas se guardan en memoria: se pierden al reiniciar la aplicación.
 
 - Consultar las canchas libres por fecha y hora: `GET /canchas/libres?fecha=2027-01-10&hora=19` (CAN-4)
 - Reservar una cancha por una hora: `POST /reservas` con `cancha`, `fecha`, `hora` y `cliente` (CAN-5)
+- Cancelar una reserva hasta 2 horas antes: `POST /reservas/{id}/cancelacion` (CAN-6)
 
 ## Convenciones
 
