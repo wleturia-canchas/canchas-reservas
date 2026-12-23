@@ -16,7 +16,7 @@ Las reservas se guardan en memoria: se pierden al reiniciar la aplicación.
 
 ## Funciones disponibles
 
-- Todavía ninguna. Se agrega una línea por historia terminada.
+- Consultar las canchas libres por fecha y hora: `GET /canchas/libres?fecha=2027-01-10&hora=19` (CAN-4)
 
 ## Convenciones
 
