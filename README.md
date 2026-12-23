@@ -27,3 +27,5 @@ Las reservas se guardan en memoria: se pierden al reiniciar la aplicación.
 - Título del PR: `CAN-<n> <título de la historia>`.
 - Nada entra a `main` sin un PR aprobado por un revisor. Después del merge, la rama se borra.
 - Los datos de ejemplo son ficticios.
+- Tests: se ejecutan en cada PR con GitHub Actions (workflow `CI`, job `tests`).
+- Workflow, Definition of Done y métricas: [acuerdos de trabajo](docs/acuerdos-de-trabajo.md).
