@@ -1,0 +1,4 @@
+fastapi==0.166.0
+uvicorn
+httpx
+pytest==9.2.0

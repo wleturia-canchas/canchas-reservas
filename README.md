@@ -1,0 +1,27 @@
+# Reserva de Canchas
+
+Un complejo de 4 canchas de fútbol 7 toma las reservas por teléfono y las anota en un cuaderno. Hay cruces de horario y reservas que nadie paga. Esta API permite consultar, reservar y cancelar canchas sin cruces. Todos los datos son ficticios.
+
+Backlog: espacio de Jira con clave `CAN`.
+
+## Cómo correrlo
+
+- Requisitos: Python 3.11 o superior
+- Crear el entorno: `python -m venv .venv` y activarlo con `source .venv/bin/activate` (en Windows, `.venv\Scripts\activate`)
+- Instalar dependencias: `python -m pip install -r requirements.txt`
+- Ejecutar: `python -m uvicorn app.main:app --reload` y abrir http://127.0.0.1:8000/docs
+- Ejecutar los tests: `python -m pytest`
+
+Las reservas se guardan en memoria: se pierden al reiniciar la aplicación.
+
+## Funciones disponibles
+
+- Todavía ninguna. Se agrega una línea por historia terminada.
+
+## Convenciones
+
+- Cada cambio sale de una rama creada desde `main`: `CAN-<n>-<descripcion-corta>`.
+- Cada commit empieza con la clave de su historia: `CAN-<n> <Verbo en presente> ...`.
+- Título del PR: `CAN-<n> <título de la historia>`.
+- Nada entra a `main` sin un PR aprobado por un revisor. Después del merge, la rama se borra.
+- Los datos de ejemplo son ficticios.
