@@ -38,3 +38,13 @@ def reservar_cancha(nueva: NuevaReserva):
         return reservas.reservar(nueva.cancha, nueva.fecha, nueva.hora, nueva.cliente)
     except reservas.CanchaOcupada as error:
         raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+@app.post("/reservas/{reserva_id}/cancelacion")
+def cancelar_reserva(reserva_id: int):
+    try:
+        return reservas.cancelar(reserva_id)
+    except reservas.ReservaNoEncontrada as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except reservas.CancelacionRechazada as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
