@@ -13,7 +13,7 @@ No hay un estado "In Review": esa etapa ya se ve en el PR.
 Automatizaciones activas:
 
 - `CAN – Bug entra priorizado`: al crear un bug, le pone prioridad High y la etiqueta `reportado-cliente`.
-- `CAN – Tomar historia`: al pasar una tarjeta a In Progress sin responsable, la asigna a quien la movió.
+- `CAN – Tomar historia`: al pasar una historia a In Progress, la asigna a quien la movió y comenta la rama sugerida. No actúa sobre tasks ni bugs: esos se asignan a mano.
 - `CAN – PR fusionado → Done`: al fusionar un PR, pasa la tarjeta a Done si no le quedan PR abiertos.
 
 En el Sprint 1 el último flujo movió CAN-6, pero no CAN-4, CAN-5 ni CAN-13: evaluó la condición cuando Jira todavía contaba el PR como abierto. Por eso, después de cada merge se revisa la tarjeta.
